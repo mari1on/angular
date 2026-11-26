@@ -1,0 +1,9 @@
+header {
+  padding: 1rem 2rem;
+  background-color: hsl(313, 92%, 43%);
+}
+
+p {
+  margin: 0;
+  font-weight: 600;
+}

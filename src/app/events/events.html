@@ -1,0 +1,39 @@
+
+<section aria-labelledby="events-title">
+  <h1 id="events-title">Événements</h1>
+  <ul class="event-grid">
+    @for (event of events(); track event.id) {
+      <li class="event-card">
+        <article>
+          <h2>{{ event.title }}</h2>
+          <p class="event-description">{{ event.description }}</p>
+          <div class="event-details">
+            <time [attr.datetime]="event.date">{{ event.date }}</time>
+            <span>{{ event.location }}</span>
+          </div>
+          <div class="event-counts" aria-live="polite">
+            <span>Places disponibles : {{ event.availableSeats }}</span>
+            <span>Likes : {{ event.likes }}</span>
+          </div>
+          <div class="event-actions">
+            <button
+              class="favorite-button"
+              type="button"
+              (click)="likeEvent(event.id)"
+            >
+              Aimer
+            </button>
+            <button
+              class="reserve-button"
+              type="button"
+              [disabled]="event.availableSeats === 0"
+              (click)="reserveEvent(event.id)"
+            >
+              {{ event.availableSeats === 0 ? 'Complet' : 'Réserver' }}
+            </button>
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>
